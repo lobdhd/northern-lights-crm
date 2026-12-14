@@ -1,0 +1,15 @@
+.os-theme-smart-table {
+  --os-size: 6px;
+  --os-padding-perpendicular: 1px;
+  --os-padding-axis: 2px;
+  --os-track-bg: transparent;
+  --os-track-bg-hover: transparent;
+  --os-track-bg-active: transparent;
+  --os-handle-bg: #9b8de6;
+  --os-handle-bg-hover: #7465d8;
+  --os-handle-bg-active: #6554c9;
+  --os-handle-border-radius: 999px;
+}
+.os-theme-smart-table.os-scrollbar {
+  z-index: 7;
+}

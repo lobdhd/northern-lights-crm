@@ -1,0 +1,267 @@
+.smart-table {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--st-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--st-surface);
+  color: var(--st-text);
+}
+.smart-table__scroll {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.smart-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  text-align: left;
+}
+.smart-table__head-cell {
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--st-border);
+  background: var(--st-header);
+  color: var(--st-muted);
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.smart-table--sticky .smart-table__head-cell {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 1px 0 var(--st-border);
+}
+.smart-table__head-cell--sortable {
+  padding: 0;
+}
+.smart-table__sort {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 140ms,
+    background-color 140ms;
+}
+.smart-table__sort:hover {
+  color: var(--st-text);
+  background: color-mix(in srgb, var(--st-accent) 4%, transparent);
+}
+.smart-table__sort:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: -2px;
+}
+.smart-table__head-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smart-table__sort-icon {
+  font-size: 10px;
+  color: var(--st-muted);
+  min-width: 14px;
+}
+.smart-table__sort-icon--active {
+  color: var(--st-accent);
+}
+.smart-table__row {
+  background: var(--st-surface);
+  transition: background-color 140ms;
+}
+.smart-table__row:not(:last-child) .smart-table__cell {
+  border-bottom: 1px solid var(--st-border);
+}
+.smart-table__row:hover {
+  background: color-mix(in srgb, var(--st-accent) 2.5%, var(--st-surface));
+}
+.smart-table__row--disabled {
+  opacity: 0.5;
+}
+.smart-table__row.cursor-pointer {
+  cursor: pointer;
+}
+.smart-table__cell {
+  height: 56px;
+  padding: 10px 16px;
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.smart-table__cell strong {
+  font-weight: 650;
+}
+.smart-table__cell--center {
+  text-align: center;
+}
+.smart-table__cell--right {
+  text-align: right;
+}
+.smart-table__cell--right .smart-table__sort {
+  justify-content: flex-end;
+}
+.smart-table__cell--center .smart-table__sort {
+  justify-content: center;
+}
+.smart-table__select-cell {
+  width: 52px;
+  min-width: 52px;
+  text-align: center;
+  padding-right: 8px;
+}
+.smart-table__checkbox {
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid color-mix(in srgb, var(--st-muted) 48%, var(--st-border));
+  border-radius: 5px;
+  background: var(--st-surface);
+  cursor: pointer;
+  vertical-align: middle;
+  transition:
+    background-color 140ms,
+    border-color 140ms,
+    transform 100ms;
+}
+.smart-table__checkbox:checked,
+.smart-table__checkbox:indeterminate {
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+}
+.smart-table__checkbox::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.7);
+  transition:
+    opacity 120ms,
+    transform 120ms;
+}
+.smart-table__checkbox:checked::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+.smart-table__checkbox:indeterminate::after {
+  top: 7px;
+  left: 3px;
+  width: 9px;
+  height: 0;
+  border-width: 0 0 2px;
+  opacity: 1;
+  transform: none;
+}
+.smart-table__checkbox:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+.smart-table__checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.smart-table__checkbox:not(:disabled):active {
+  transform: scale(0.92);
+}
+.smart-table--compact .smart-table__head-cell {
+  height: 40px;
+}
+.smart-table--compact .smart-table__sort {
+  min-height: 40px;
+}
+.smart-table--compact .smart-table__cell {
+  height: 46px;
+  padding-block: 7px;
+  font-size: 13px;
+}
+.smart-table--striped .smart-table__row:nth-child(even) {
+  background: color-mix(in srgb, var(--st-header) 45%, var(--st-surface));
+}
+.smart-table .smart-table__row--selected {
+  background: color-mix(in srgb, var(--st-accent) 7%, var(--st-surface));
+}
+.smart-table__empty-cell {
+  padding: 0;
+}
+.smart-table__empty {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  gap: 6px;
+}
+.smart-table__empty-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--st-header);
+  color: var(--st-muted);
+  font-size: 24px;
+}
+.smart-table__empty-title {
+  font-size: 14px;
+  color: var(--st-text);
+}
+.smart-table__empty-description {
+  font-size: 13px;
+  color: var(--st-muted);
+  max-width: 360px;
+}
+.cat-panel > .smart-table {
+  border-inline: 0;
+  border-radius: 0;
+  border-top: 0;
+}
+@media (max-width: 700px) {
+  .smart-table__head-cell,
+  .smart-table__cell,
+  .smart-table__sort {
+    padding-inline: 12px;
+  }
+  .smart-table__head-cell--sortable {
+    padding: 0;
+  }
+  .smart-table__select-cell {
+    width: 46px;
+    min-width: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-table *,
+  .smart-table *::after {
+    transition: none !important;
+  }
+}
